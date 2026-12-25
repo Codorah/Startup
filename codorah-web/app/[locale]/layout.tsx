@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import BackToTop from '@/components/BackToTop';
+import ChristmasExperience from '@/components/holiday/ChristmasExperience';
 import '../globals.css';
 
 const inter = Inter({
@@ -88,6 +89,7 @@ export default async function LocaleLayout({
         <noscript>
           <style>{'[data-reveal],[data-hero]{visibility:visible!important;opacity:1!important}'}</style>
         </noscript>
+        <ChristmasExperience locale={locale} />
         <div className="flex min-h-screen flex-col">
           <Header locale={locale} dict={dict} />
           <main className="flex-1">{children}</main>

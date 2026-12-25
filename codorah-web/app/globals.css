@@ -324,3 +324,146 @@ section[id] {
     visibility: hidden;
   }
 }
+
+/* ============================================================
+   CHRISTMAS HOLIDAY EDITION (auto-disables Jan 1, 2027)
+============================================================ */
+@keyframes holiday-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.42; transform: scale(0.88); }
+}
+
+@keyframes holiday-bulb-glow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+  50%      { opacity: 0.55; filter: drop-shadow(0 0 1px currentColor); }
+}
+
+@keyframes holiday-snowfall {
+  0%   { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  50%  { transform: translate3d(18px, 52vh, 0) rotate(180deg); }
+  100% { transform: translate3d(-12px, 108vh, 0) rotate(360deg); }
+}
+
+@keyframes holiday-sparkle {
+  0%, 100% { opacity: 0.18; transform: scale(0.5); }
+  50%      { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes holiday-float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes holiday-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes holiday-shimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes holiday-progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+.holiday-twinkle {
+  animation: holiday-twinkle 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.holiday-twinkle-fast {
+  animation: holiday-twinkle 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.holiday-twinkle-slow {
+  animation: holiday-twinkle 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.holiday-bulb {
+  animation: holiday-bulb-glow 2.2s ease-in-out infinite;
+}
+
+.holiday-snowfall {
+  animation: holiday-snowfall 10s linear infinite;
+  will-change: transform;
+}
+
+.holiday-sparkle {
+  animation: holiday-sparkle 2.8s ease-in-out infinite;
+}
+
+.holiday-float {
+  animation: holiday-float 4.8s ease-in-out infinite;
+}
+.holiday-float-delayed {
+  animation: holiday-float 5.4s ease-in-out 1.1s infinite;
+}
+
+.holiday-fade-up {
+  animation: holiday-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.holiday-shimmer-text {
+  background: linear-gradient(95deg, #ffffff 0%, #fde68a 28%, #f5d0fe 52%, #a7f3d0 78%, #ffffff 100%);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: holiday-shimmer 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 8px 28px rgba(251, 191, 36, 0.25));
+}
+
+.holiday-splash-progress {
+  animation: holiday-progress 7.5s linear forwards;
+}
+
+/* Subtle site-wide festive styling active only while data-holiday="christmas" */
+html[data-holiday="christmas"] body {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.045) 0%, transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.045) 0%, transparent 40%),
+    radial-gradient(circle at 50% 60%, rgba(124, 58, 237, 0.03) 0%, transparent 50%);
+}
+
+html[data-holiday="christmas"] .card-hover:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 20px 48px -8px rgba(16, 185, 129, 0.12), 0 0 0 1px rgba(251, 191, 36, 0.2);
+}
+
+html[data-holiday="christmas"] .section-label {
+  color: #047857;
+}
+
+html[data-holiday="christmas"] .nav-glass {
+  border-bottom-color: rgba(251, 191, 36, 0.35);
+}
+
+html[data-holiday="christmas"] header {
+  padding-top: 2.4rem;
+}
+
+html[data-holiday="christmas"] .nav-glass {
+  padding-top: 1.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-twinkle,
+  .holiday-twinkle-fast,
+  .holiday-twinkle-slow,
+  .holiday-bulb,
+  .holiday-snowfall,
+  .holiday-sparkle,
+  .holiday-float,
+  .holiday-float-delayed,
+  .holiday-shimmer-text,
+  .holiday-splash-progress {
+    animation: none !important;
+  }
+}

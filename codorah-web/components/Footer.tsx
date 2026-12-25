@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import Logo from './Logo';
+import HolidayFooterDecor from './holiday/HolidayFooterDecor';
 import { CONTACT } from '@/lib/site';
 import type { Dictionary } from '@/lib/i18n/dictionaries';
 
@@ -14,6 +15,7 @@ export default function Footer({ locale, dict }: FooterProps) {
 
   return (
     <footer className="bg-slate-50/80 text-slate-600 border-t border-slate-200/90">
+      <HolidayFooterDecor locale={locale} />
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           <div className="lg:col-span-5 space-y-6">

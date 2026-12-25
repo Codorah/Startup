@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
+import HolidayHeroDecor from './holiday/HolidayHeroDecor';
 import type { Dictionary } from '@/lib/i18n/dictionaries';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
@@ -169,6 +170,7 @@ export default function HeroSection({ dict }: HeroSectionProps) {
         className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.09) 0%, transparent 70%)', filter: 'blur(30px)' }}
       />
+      <HolidayHeroDecor />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-8 items-center">
