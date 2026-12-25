@@ -326,7 +326,7 @@ section[id] {
 }
 
 /* ============================================================
-   CHRISTMAS HOLIDAY EDITION (auto-disables Jan 1, 2027)
+   CHRISTMAS HOLIDAY EDITION (auto-disables Jan 2, 2027)
 ============================================================ */
 @keyframes holiday-twinkle {
   0%, 100% { opacity: 1; transform: scale(1); }

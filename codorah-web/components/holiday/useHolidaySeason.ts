@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { isHolidaySeason } from '@/lib/holiday';
+import { HOLIDAY_END_DATE, isHolidaySeason } from '@/lib/holiday';
 
 /**
- * Client-side hook so holiday mode automatically turns off on Jan 1, 2027
+ * Client-side hook so holiday mode automatically turns off on Jan 2, 2027
  * even when the Next.js site is statically generated and cached.
  */
 export function useHolidaySeason(): boolean {
@@ -16,7 +16,7 @@ export function useHolidaySeason(): boolean {
 
     // Schedule an exact timeout if expiration is within the next 24h,
     // plus a lightweight interval fallback.
-    const msLeft = new Date(2027, 0, 1, 0, 0, 0).getTime() - Date.now();
+    const msLeft = HOLIDAY_END_DATE.getTime() - Date.now();
     if (msLeft <= 0) return;
 
     const timer =
